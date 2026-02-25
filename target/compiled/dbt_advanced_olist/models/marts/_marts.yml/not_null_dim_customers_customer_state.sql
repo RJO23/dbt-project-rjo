@@ -5,7 +5,7 @@
 
 
 select *
-from `big-query-dbt-481111`.`dbt_dev_yourname_marts`.`dim_customers`
+from `rhys-project-485811`.`raw_olist_marts`.`dim_customers`
 where customer_state is null
 
 

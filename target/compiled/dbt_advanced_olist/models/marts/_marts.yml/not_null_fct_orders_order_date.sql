@@ -5,7 +5,7 @@
 
 
 select *
-from `big-query-dbt-481111`.`dbt_dev_yourname_marts`.`fct_orders`
+from `rhys-project-485811`.`raw_olist_marts`.`fct_orders`
 where order_date is null
 
 

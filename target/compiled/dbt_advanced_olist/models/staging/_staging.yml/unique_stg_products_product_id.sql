@@ -5,7 +5,7 @@
 with dbt_test__target as (
 
   select product_id as unique_field
-  from `big-query-dbt-481111`.`dbt_dev_yourname_staging`.`stg_products`
+  from `rhys-project-485811`.`raw_olist_staging`.`stg_products`
   where product_id is not null
 
 )

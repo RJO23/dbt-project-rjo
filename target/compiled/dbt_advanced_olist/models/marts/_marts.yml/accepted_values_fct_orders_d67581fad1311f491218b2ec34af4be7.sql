@@ -8,7 +8,7 @@ with all_values as (
         order_status as value_field,
         count(*) as n_records
 
-    from `big-query-dbt-481111`.`dbt_dev_yourname_marts`.`fct_orders`
+    from `rhys-project-485811`.`raw_olist_marts`.`fct_orders`
     group by order_status
 
 )

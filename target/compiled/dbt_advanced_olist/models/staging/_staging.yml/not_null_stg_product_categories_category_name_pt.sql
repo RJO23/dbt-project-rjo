@@ -5,7 +5,7 @@
 
 
 select *
-from `big-query-dbt-481111`.`dbt_dev_yourname_staging`.`stg_product_categories`
+from `rhys-project-485811`.`raw_olist_staging`.`stg_product_categories`
 where category_name_pt is null
 
 

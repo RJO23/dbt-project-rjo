@@ -19,7 +19,7 @@
 */
 
 with source as (
-    select * from {{ source('raw_olist', 'orders') }}
+    select * from {{ source('raw_olist_source', 'orders') }}
 ),
 
 renamed as (
@@ -85,4 +85,11 @@ select * from renamed
 
 -- Limit in dev for faster iteration
 {{ limit_in_dev() }}
+
+sql
+        case
+           when order_status = 'delivered' then 'Completed'
+           when order_status = 'canceled' then 'Canceled'
+           else 'In Progress'
+end as order_status_group,
 

@@ -5,7 +5,7 @@
 
 
 select *
-from `big-query-dbt-481111`.`dbt_dev_yourname_intermediate`.`int_orders_enriched`
+from `rhys-project-485811`.`raw_olist_intermediate`.`int_orders_enriched`
 where order_id is null
 
 

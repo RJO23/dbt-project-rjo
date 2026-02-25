@@ -7,15 +7,15 @@
 */
 
 with products as (
-    select * from `big-query-dbt-481111`.`dbt_dev_yourname_staging`.`stg_products`
+    select * from `rhys-project-485811`.`raw_olist_staging`.`stg_products`
 ),
 
 categories as (
-    select * from `big-query-dbt-481111`.`dbt_dev_yourname_staging`.`stg_product_categories`
+    select * from `rhys-project-485811`.`raw_olist_staging`.`stg_product_categories`
 ),
 
 order_items as (
-    select * from `big-query-dbt-481111`.`dbt_dev_yourname_staging`.`stg_order_items`
+    select * from `rhys-project-485811`.`raw_olist_staging`.`stg_order_items`
 ),
 
 -- Calculate product-level sales metrics

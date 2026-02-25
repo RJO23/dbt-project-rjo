@@ -16,7 +16,7 @@
  as expression
 
 
-    from `big-query-dbt-481111`.`dbt_dev_yourname_intermediate`.`int_products_enriched`
+    from `rhys-project-485811`.`raw_olist_intermediate`.`int_products_enriched`
     
 
 ),
