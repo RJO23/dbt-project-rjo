@@ -28,10 +28,10 @@ renamed as (
         -- Order Status
         order_status,
         case
-    when order_status = 'delivered' then 'Completed'
-    when order_status = 'canceled' then 'Canceled'
-    else 'In Progress'
-end as order_status_group,
+            when order_status = 'delivered' then 'Completed'
+            when order_status = 'canceled' then 'Canceled'
+            else 'In Progress'
+        end as order_status_group,
         
         -- Timestamps (cast to proper types)
         cast(order_purchase_timestamp as timestamp) as ordered_at,
@@ -42,16 +42,13 @@ end as order_status_group,
         
         -- Derived: Order date (for partitioning)
         date(cast(order_purchase_timestamp as timestamp)) as order_date,
-        
-        -- Derived: Delivery time in days
-        case 
-            when order_delivered_customer_date is not null 
-            then date_diff(
-                date(cast(order_delivered_customer_date as timestamp)),
-                date(cast(order_purchase_timestamp as timestamp)),
-                day
-            )
-        end as delivery_days,
+
+        -- Derived: Delivery days (THE MISSING COLUMN!)
+        date_diff(
+            date(cast(order_delivered_customer_date as timestamp)),
+            date(cast(order_purchase_timestamp as timestamp)),
+            day
+        ) as delivery_days,
         
         -- Derived: Is delivery late?
         case

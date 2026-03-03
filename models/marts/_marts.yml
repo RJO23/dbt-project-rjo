@@ -1,3 +1,5 @@
+version: 2
+
 models:
   - name: dim_customers
     description: |
@@ -306,6 +308,28 @@ models:
       - name: _loaded_at
         data_type: timestamp
 
+  - name: fct_delivery_performance
+    description: "Fact table recording delivery performance and late shipment trends."
+    columns:
+      - name: order_id
+        description: "Unique identifier for the order."
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Foreign key linking to dim_customers."
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+      - name: delivery_category
+        description: "Categorisation of delivery speed."
+        tests:
+          - accepted_values:
+              values: ['Late', 'On Time', 'Processing/Unknown']
+
 unit_tests:
   - name: test_customer_segment_vip
     description: "VIP requires >= $500 revenue AND >= 3 orders"
@@ -367,3 +391,28 @@ unit_tests:
       format: dict
       rows:
         - {customer_id: 'c3', customer_segment: 'No Orders'}
+
+  - name: test_delivery_category_logic
+    description: "Ensures the delivery_category correctly identifies Late vs On Time orders."
+    model: fct_delivery_performance
+    given:
+      - input: ref('int_orders_enriched')
+        rows:
+          # Case 1: Delivered late
+          - {order_id: 1, order_status: 'delivered', estimated_delivery_at: '2026-03-01', delivered_at: '2026-03-05'}
+          # Case 2: Delivered early/on time
+          - {order_id: 2, order_status: 'delivered', estimated_delivery_at: '2026-03-05', delivered_at: '2026-03-01'}
+      - input: ref('dim_customers')
+        rows:
+          - {customer_id: 1, customer_region: 'North'}
+          - {customer_id: 2, customer_region: 'South'}
+    expect:
+      rows:
+        - {order_id: 1, delivery_category: 'Late'}
+        - {order_id: 2, delivery_category: 'On Time'}
+
+
+
+
+
+  
